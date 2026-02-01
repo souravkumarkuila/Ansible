@@ -1,0 +1,22 @@
+---
+- name: Update apt cache
+  apt:
+    update_cache: yes
+
+- name: Install nginx
+  apt:
+    name: "{{ nginx_package }}"
+    state: present
+  notify: restart nginx
+
+- name: Deploy website content
+  template:
+    src: index.html.j2
+    dest: "{{ web_root }}/index.html"
+  notify: restart nginx
+
+- name: Ensure nginx is running
+  service:
+    name: nginx
+    state: started
+    enabled: yes

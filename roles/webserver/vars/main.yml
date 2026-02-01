@@ -1,0 +1,2 @@
+nginx_package: nginx
+web_root: /var/www/html
